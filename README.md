@@ -1,4 +1,6 @@
 
 
-https://github.com/MartinTomeo/rockola-app/assets/70451752/b425cb3b-4b4f-4794-ac80-e84ec4ebb5fc
+https://github.com/user-attachments/assets/23e2c40b-da29-4f79-83c5-d9d41bfc78ac
+
+
 
