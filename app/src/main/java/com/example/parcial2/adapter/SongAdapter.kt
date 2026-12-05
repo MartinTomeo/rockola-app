@@ -2,44 +2,54 @@ package com.example.parcial2.adapter
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AlertDialog.*
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
-import com.example.parcial2.R
 import com.example.parcial2.databinding.ItemSongBinding
 
+class SongAdapter(
+    private val songs: List<String>,
+    private val albumCover: String,
+    private val onSongSelected: (String) -> Unit
+) : RecyclerView.Adapter<SongAdapter.SongViewHolder>() {
 
-class SongAdapter(private val songList: List<String>, private val albumCover: String) : RecyclerView.Adapter<SongAdapter.SongViewHolder>() {
+    override fun onCreateViewHolder(
+        parent: ViewGroup,
+        viewType: Int
+    ): SongViewHolder {
 
-    inner class SongViewHolder(private val binding: ItemSongBinding) : RecyclerView.ViewHolder(binding.root) {
-        fun bind(songTitle: String) {
-            binding.songName.text = songTitle
-            Glide.with(binding.root.context).load(albumCover).into(binding.cover)
+        val binding = ItemSongBinding.inflate(
+            LayoutInflater.from(parent.context),
+            parent,
+            false
+        )
 
-            binding.root.setOnClickListener {
-                showSongDialog(songTitle)
-            }
-        }
-
-        private fun showSongDialog(songTitle: String) {
-            val builder = Builder(binding.root.context)
-            builder.setTitle("Song Details")
-            builder.setMessage("Author: \nSong: $songTitle")
-            builder.setPositiveButton("OK") { dialog, _ -> dialog.dismiss() }
-            builder.show()
-        }
-    }
-
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): SongViewHolder {
-        val binding = ItemSongBinding.inflate(LayoutInflater.from(parent.context), parent, false)
         return SongViewHolder(binding)
     }
 
-    override fun getItemCount(): Int = songList.size
+    override fun onBindViewHolder(
+        holder: SongViewHolder,
+        position: Int
+    ) {
+        holder.bind(songs[position])
+    }
 
-    override fun onBindViewHolder(holder: SongViewHolder, position: Int) {
-        val songTitle = songList[position]
-        holder.bind(songTitle)
+    override fun getItemCount(): Int = songs.size
+
+    inner class SongViewHolder(
+        private val binding: ItemSongBinding
+    ) : RecyclerView.ViewHolder(binding.root) {
+
+        fun bind(song: String) {
+
+            binding.songName.text = song
+
+            Glide.with(binding.cover)
+                .load(albumCover)
+                .into(binding.cover)
+
+            binding.root.setOnClickListener {
+                onSongSelected(song)
+            }
+        }
     }
 }

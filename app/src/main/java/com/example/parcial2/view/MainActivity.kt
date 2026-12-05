@@ -33,10 +33,9 @@ class MainActivity : AppCompatActivity() {
         binding.RecyclerAlbum.adapter = AlbumAdapter(albums) { album -> onItemSelected(album) }
         binding.RecyclerAlbum.addItemDecoration(decoration)
     }
-    fun onItemSelected(album: Album){
+    private fun onItemSelected(album: Album) {
         val intent = Intent(this, MainActivity2::class.java)
-        intent.putExtra("album_cover", album.cover)
-        intent.putStringArrayListExtra("song_list", ArrayList(album.songs))
+        intent.putExtra("album_id", album.id)
         startActivity(intent)
     }
 

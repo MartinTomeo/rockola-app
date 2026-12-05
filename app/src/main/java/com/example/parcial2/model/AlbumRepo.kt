@@ -2,8 +2,8 @@ package com.example.parcial2.model
 
 class AlbumRepo {
     companion object{
-        val listAlbum = listOf<Album>(
-            Album(title = "Ten", author = "Pearl Jam"
+        val listAlbum = listOf(
+            Album(id = 1 ,title = "Ten", author = "Pearl Jam"
                 ,cover = "https://upload.wikimedia.org/wikipedia/en/2/2d/PearlJam-Ten2.jpg"
                 ,year = 1992
                 , songs = listOf("Once",
@@ -17,7 +17,7 @@ class AlbumRepo {
                 "Jeremy",
                 "Black")
             ),
-            Album(title = "Appetite for destruction", author = "Guns and Roses"
+            Album(id = 2, title = "Appetite for destruction", author = "Guns and Roses"
                 ,cover = "https://upload.wikimedia.org/wikipedia/en/6/60/GunsnRosesAppetiteforDestructionalbumcover.jpg"
                 ,year = 1987
                 ,songs = listOf("Welcome to the Jungle",
@@ -32,7 +32,7 @@ class AlbumRepo {
                     "You're Crazy",
                     "Anything Goes")
             ),
-            Album(title = "De entorno", author = "Almafuerte"
+            Album(id = 3, title = "De entorno", author = "Almafuerte"
                 , cover = "https://upload.wikimedia.org/wikipedia/en/1/10/Del_entorno.jpg"
                 ,year = 1996
                 ,songs = listOf("Del entorno",
@@ -48,5 +48,14 @@ class AlbumRepo {
                 )
             )
         )
+
+        fun getAlbumById(id: Int): Album? {
+            return listAlbum.find { it.id == id }
+        }
+
+
     }
+
+
+
 }

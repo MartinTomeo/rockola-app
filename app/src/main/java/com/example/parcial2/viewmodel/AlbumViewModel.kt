@@ -7,16 +7,9 @@ import com.example.parcial2.model.Album
 import com.example.parcial2.model.AlbumRepo
 
 class AlbumViewModel : ViewModel() {
-    private val _albums = MutableLiveData<List<Album>>()
-    val albums: LiveData<List<Album>> get() = _albums
 
-    init {
-        // Load the album data
-        loadAlbums()
-    }
+    private val _albums =
+        MutableLiveData(AlbumRepo.listAlbum)
 
-    private fun loadAlbums() {
-        // Fetch the album list from the repository
-        _albums.value = AlbumRepo.listAlbum
-    }
+    val albums: LiveData<List<Album>> = _albums
 }
